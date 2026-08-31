@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gia Huy | Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Gia Huy - Fullstack Developer specializing in Frontend UI/UX and Backend Architecture (.NET, C#, SQL Server, Docker, Rust, Go)." />
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Tailwind CSS CDN with Plugins -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;300;400;500;600;700;900&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    
     <script>
         tailwind.config = {
             darkMode: "class",
@@ -33,75 +40,136 @@
             },
         }
     </script>
+
+    <!-- Custom CSS Styles -->
     <style>
+        /* Base typography reset */
+        body {
+            font-family: 'Public Sans', sans-serif !important;
+            background-color: #000000;
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Glassmorphism Header */
+        header, .navbar, .glass-header {
+            background: rgba(0, 0, 0, 0.85) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        header a, header h1, header span,
+        .navbar a, .navbar-brand, .navbar-nav .nav-link {
+            color: #ffffff !important;
+            font-weight: 800 !important;
+            opacity: 1 !important;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        header nav a:hover,
+        .navbar-nav .nav-link:hover {
+            color: #ec5b13 !important;
+            text-shadow: 0 0 10px rgba(236, 91, 19, 0.8);
+        }
+
+        .text-primary-active {
+            color: #ec5b13 !important;
+        }
+
+        /* Responsive Split Avatar for Desktop vs Mobile */
+        @media (min-width: 992px) {
+            /* Desktop: Left Grayscale (0 - 50%), Right Color (50% - 100%) */
+            .mono-half-desktop {
+                display: block !important;
+                -webkit-clip-path: inset(0 50% 0 0);
+                clip-path: inset(0 50% 0 0);
+            }
+
+            .color-half-desktop {
+                -webkit-clip-path: inset(0 0 0 50%);
+                clip-path: inset(0 0 0 50%);
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            /* Mobile/Tablet: Single cohesive portrait */
+            .mono-half-desktop {
+                display: none !important;
+            }
+
+            .color-half-desktop {
+                -webkit-clip-path: none !important;
+                clip-path: none !important;
+            }
+        }
+
+        /* Tech Rain Animations */
         @keyframes fall {
             0% {
                 transform: translateY(-100px) rotate(0deg);
                 opacity: 0;
             }
             10% {
-                opacity: 1;
+                opacity: 0.4;
             }
             90% {
-                opacity: 1;
+                opacity: 0.4;
             }
             100% {
                 transform: translateY(110vh) rotate(360deg);
                 opacity: 0;
             }
         }
+
         .tech-rain-icon {
             position: fixed;
             pointer-events: none;
-            z-index: 10;
-            font-size: 2rem;
-            animation: fall 5s linear forwards;
+            z-index: 1 !important;
+            animation: fall 6s linear forwards;
         }
-        .glass-header {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-        .dark .glass-header {
-            background: rgba(0, 0, 0, 0.7);
-        }
-        .text-outline-black {
-            -webkit-text-stroke: 1px black;
-            color: transparent;
-        }
-        .text-outline-white {
-            -webkit-text-stroke: 1px white;
-            color: transparent;
-        }
+
         .split-text {
-            font-size: 25vw;
+            font-size: clamp(5rem, 16vw, 22rem);
             line-height: 1;
             font-weight: 900;
             user-select: none;
             pointer-events: none;
         }
+
+        /* Card Hover Animations */
+        .card-hover-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-hover-effect:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(236, 91, 19, 0.25) !important;
+            border-color: rgba(236, 91, 19, 0.5) !important;
+        }
+
+        /* Project image zoom on hover */
         .project-card:hover .project-image {
-            transform: scale(1.05);
+            transform: scale(1.06);
         }
         .project-image {
-            transition: transform 0.5s ease;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        /* Desktop split hero specifics */
-        .mono-half-desktop {
-            clip-path: inset(0 0 0 50%);
-        }
-        .color-half-desktop {
-            clip-path: inset(0 50% 0 0);
-        }
-        /* Custom scrollbar for dark mode */
+
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #000;
+            background: #000000;
         }
         ::-webkit-scrollbar-thumb {
-            background: #333;
+            background: #333333;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
@@ -109,60 +177,103 @@
         }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<body class="bg-black font-display text-slate-100 antialiased overflow-x-hidden">
+    <!-- React Root Mount -->
     <div id="root"></div>
 
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
-    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
-    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <!-- React & Router Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.production.min.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.production.min.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.production.min.js"></script>
     <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
 
+    <!-- Embedded Application Script -->
     <script type="text/babel">
         const { useState, useEffect } = React;
         const { createRoot } = ReactDOM;
-        const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+        const { HashRouter, Routes, Route, Link, NavLink, useNavigate, useLocation } = ReactRouterDOM;
 
         // --- Shared Components ---
 
         const Navigation = ({ transparent = false }) => {
             const navigate = useNavigate();
+            const location = useLocation();
+            const [mobileOpen, setMobileOpen] = useState(false);
+
+            const isActive = (path) => location.pathname === path;
+
             return (
-                <header className={`fixed top-0 left-0 right-0 z-50 ${transparent ? 'bg-transparent' : 'glass-header'} border-b border-slate-900/10 dark:border-slate-100/10 px-8 py-4`}>
+                <header className={`fixed top-0 left-0 right-0 z-50 ${transparent ? 'bg-black/80 backdrop-blur-md' : 'glass-header'} border-b border-white/10 px-4 md:px-8 py-4`}>
                     <div className="max-w-7xl mx-auto flex items-center justify-between">
-                        <div className="flex items-center gap-2 cursor-pointer transition-all hover:scale-[1.1] duration-300 transform" onClick={() => navigate('/')}>
-                            <span className="material-symbols-outlined text-3xl font-bold text-black dark:text-white">contrast</span>
-                            <h1 className="text-xl font-black tracking-tighter">GiaHuy Developer</h1>
-                        </div>
-                        <nav className="hidden md:flex items-center gap-12 text-sm font-bold uppercase tracking-widest">
-                            <Link className="transition-all hover:scale-[1.2] duration-300 transform inline-block hover:text-inherit" to="/">Home</Link>
-                            <Link className="transition-all hover:scale-[1.2] duration-300 transform inline-block hover:text-inherit" to="/skills">Skills</Link>
-                            <Link className="transition-all hover:scale-[1.2] duration-300 transform inline-block hover:text-inherit" to="/projects">Work</Link>
-                            <Link className="transition-all hover:scale-[1.2] duration-300 transform inline-block hover:text-inherit" to="/contact">Contact</Link>
-                        </nav>
-                        <button 
-                            onClick={() => navigate('/contact')}
-                            className="bg-black dark:bg-white text-white dark:text-black px-6 py-2 text-xs font-bold uppercase tracking-widest rounded-lg transition-all hover:scale-[1.1] border border-white/20 dark:border-black/20"
+                        <div 
+                            className="flex items-center gap-2 cursor-pointer transition-all hover:scale-[1.03] duration-300 transform" 
+                            onClick={() => { setMobileOpen(false); navigate('/'); }}
                         >
-                            Get in touch
+                            <span className="material-symbols-outlined text-3xl font-black text-white drop-shadow">contrast</span>
+                            <h1 className="text-xl font-black tracking-tighter text-white drop-shadow">GiaHuy Developer</h1>
+                        </div>
+
+                        {/* Desktop Nav */}
+                        <nav className="hidden md:flex items-center gap-8 lg:gap-12 text-sm font-extrabold uppercase tracking-widest text-white">
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/') ? 'text-primary' : 'text-white'}`} to="/">Home</Link>
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/skills') ? 'text-primary' : 'text-white'}`} to="/skills">Skills</Link>
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/projects') ? 'text-primary' : 'text-white'}`} to="/projects">Work</Link>
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/contact') ? 'text-primary' : 'text-white'}`} to="/contact">Contact</Link>
+                        </nav>
+
+                        <div className="hidden md:block">
+                            <button
+                                onClick={() => navigate('/contact')}
+                                className="bg-white text-black hover:bg-primary hover:text-white px-6 py-2.5 text-xs font-black uppercase tracking-widest rounded-lg transition-all hover:scale-[1.05] shadow-lg"
+                            >
+                                Get in touch
+                            </button>
+                        </div>
+
+                        {/* Mobile Menu Toggle Button */}
+                        <button 
+                            onClick={() => setMobileOpen(!mobileOpen)} 
+                            className="md:hidden text-white p-2 rounded-lg focus:outline-none"
+                            aria-label="Toggle Navigation"
+                        >
+                            <span className="material-symbols-outlined text-3xl">
+                                {mobileOpen ? 'close' : 'menu'}
+                            </span>
                         </button>
                     </div>
+
+                    {/* Mobile Nav Drawer */}
+                    {mobileOpen && (
+                        <nav className="md:hidden mt-4 pb-4 border-t border-white/10 flex flex-col gap-4 text-center font-bold uppercase tracking-widest text-sm bg-black/95 p-6 rounded-b-xl shadow-2xl">
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/">Home</Link>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/skills') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/skills">Skills</Link>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/projects') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/projects">Work</Link>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/contact') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/contact">Contact</Link>
+                            <button
+                                onClick={() => { setMobileOpen(false); navigate('/contact'); }}
+                                className="bg-primary text-black px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-lg mt-2 w-full"
+                            >
+                                Get in touch
+                            </button>
+                        </nav>
+                    )}
                 </header>
             );
         };
 
         const Footer = () => (
-            <footer className="border-t border-slate-900/10 dark:border-slate-100/10 p-8 bg-white dark:bg-black">
-                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.5em] opacity-50">© GiaHuy Developer. ALL RIGHTS RESERVED.</p>
-                    <div className="flex gap-12">
-                        <a className="text-[10px] font-bold uppercase tracking-[0.3em] hover:text-primary transition-colors" href="#">Privacy</a>
-                        <a className="text-[10px] font-bold uppercase tracking-[0.3em] hover:text-primary transition-colors" href="#">Terms</a>
+            <footer className="border-t border-white/10 p-6 md:p-8 bg-black text-white z-40 relative">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+                    <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/70 m-0">© GiaHuy Developer. ALL RIGHTS RESERVED.</p>
+                    <div className="flex gap-8">
+                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href="#">Privacy</a>
+                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href="#">Terms</a>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <div className="w-8 h-px bg-slate-900 dark:bg-slate-100"></div>
-                        <span className="text-[10px] font-black italic tracking-widest">NO COLOR. JUST DESIGN.</span>
+                    <div className="flex items-center gap-3">
+                        <div className="w-8 h-px bg-white/40"></div>
+                        <span className="text-xs font-black italic tracking-widest text-white">NO COLOR. JUST DESIGN.</span>
                     </div>
                 </div>
             </footer>
@@ -178,7 +289,7 @@
                 { icon: 'devicon-csharp-plain', color: '#239120' },
                 { icon: 'devicon-html5-plain', color: '#E34F26' },
                 { icon: 'devicon-docker-plain', color: '#2496ED' },
-                { icon: 'devicon-github-original', color: '#181717' },
+                { icon: 'devicon-github-original', color: '#ffffff' },
                 { icon: 'devicon-microsoftsqlserver-plain', color: '#CC2927' },
                 { icon: 'devicon-mysql-plain', color: '#4479A1' },
                 { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
@@ -204,14 +315,13 @@
                         };
                     });
                     setRainItems(newRain);
-                    
+
                     // Clear items after animation duration
                     setTimeout(() => setRainItems([]), 8000);
                 };
 
                 const interval = setInterval(triggerRain, 10000);
-                // Trigger once at start
-                const initialTimeout = setTimeout(triggerRain, 2000);
+                const initialTimeout = setTimeout(triggerRain, 1500);
 
                 return () => {
                     clearInterval(interval);
@@ -220,11 +330,11 @@
             }, []);
 
             return (
-                <div className="flex flex-col relative overflow-hidden">
+                <div className="flex flex-col relative overflow-hidden bg-black">
                     {rainItems.map(item => (
-                        <i 
+                        <i
                             key={item.id}
-                            className={`tech-rain-icon opacity-60 ${item.icon}`}
+                            className={`tech-rain-icon opacity-40 ${item.icon}`}
                             style={{
                                 left: `${item.left}%`,
                                 animationDelay: `${item.delay}s`,
@@ -235,37 +345,54 @@
                         />
                     ))}
                     <Navigation />
-                    <main className="relative h-screen w-full flex overflow-hidden">
+                    <main className="relative min-h-screen pt-20 lg:pt-0 w-full flex flex-col lg:flex-row overflow-hidden">
                         {/* Left Side: White / FE */}
-                        <div className="w-1/2 h-full bg-white flex items-center justify-center relative overflow-hidden border-r border-zinc-200">
-                            <span className="split-text text-zinc-100 absolute left-10 bottom-10">FE</span>
-                            <div className="z-10 text-left p-12 max-w-md ml-auto translate-x-[-10%]">
-                                <h2 className="text-6xl font-black text-black leading-none mb-4">FRONT<br/>END</h2>
-                                <p className="text-zinc-500 font-medium">Crafting seamless user experiences and modern interfaces with precision.</p>
-                                <button onClick={() => navigate('/skills')} className="mt-6 border-b-2 border-black text-black font-bold uppercase tracking-widest text-sm py-1 hover:border-primary hover:text-primary transition-all">Explore Skills</button>
-                            </div>
-                        </div>
-                        {/* Right Side: Black / BE */}
-                        <div className="w-1/2 h-full bg-black flex items-center justify-center relative overflow-hidden">
-                            <span className="split-text text-zinc-900 absolute right-10 top-10">BE</span>
-                            <div className="z-10 text-left p-12 max-w-md mr-auto translate-x-[30%]">
-                                <h2 className="text-6xl font-black text-white leading-none mb-4">BACK<br/>END</h2>
-                                <p className="text-zinc-400 font-medium">Architecting robust systems, databases, and high-performance server logic.</p>
-                                <button onClick={() => navigate('/projects')} className="mt-6 border-b-2 border-white text-white font-bold uppercase tracking-widest text-sm py-1 hover:border-primary hover:text-primary transition-all">View Projects</button>
+                        <div className="w-full lg:w-1/2 min-h-[45vh] lg:h-screen bg-white flex items-center justify-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-200 py-12 lg:py-0">
+                            <span className="split-text text-zinc-200/60 absolute left-4 bottom-4 lg:left-10 lg:bottom-10 select-none">FE</span>
+                            <div className="z-10 text-center sm:text-left p-6 sm:p-10 lg:p-12 max-w-md lg:ml-auto lg:translate-x-[-15%]">
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-2 block">Client & Interactive</span>
+                                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black leading-none mb-4">FRONT<br />END</h2>
+                                <p className="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed mb-6">Crafting seamless user experiences and modern interfaces with precision and responsiveness.</p>
+                                <button onClick={() => navigate('/skills')} className="border-b-2 border-black text-black font-extrabold uppercase tracking-widest text-xs sm:text-sm py-1.5 hover:border-primary hover:text-primary transition-all">Explore Skills &rarr;</button>
                             </div>
                         </div>
 
-                        {/* Centered Avatar Image (Removed background/container styles as per request) */}
-                        <div className="absolute inset-0 flex justify-center items-end pointer-events-none z-20">
-                            <div className="relative w-[1080px] h-full flex items-end justify-center">
-                                <div className="relative w-full h-[85.5%]">
-                                    <div 
-                                        className="absolute inset-0 bg-center bg-contain bg-no-repeat bg-bottom z-10 mono-half-desktop" 
-                                        style={{backgroundImage: "url('images/8.png')", filter: "grayscale(100%)"}}
+                        {/* Mobile Circular Avatar */}
+                        <div className="lg:hidden relative w-full flex justify-center items-center -my-14 sm:-my-18 z-30 pointer-events-none">
+                            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-black/80 shadow-2xl overflow-hidden p-1 bg-gradient-to-b from-white via-zinc-400 to-black">
+                                <div 
+                                    className="w-full h-full rounded-full bg-cover bg-top shadow-inner"
+                                    style={{ 
+                                        backgroundImage: "url('images/8.png')",
+                                        backgroundPosition: "top",
+                                        backgroundSize: "cover"
+                                    }}
+                                ></div>
+                            </div>
+                        </div>
+
+                        {/* Right Side: Black / BE */}
+                        <div className="w-full lg:w-1/2 min-h-[45vh] lg:h-screen bg-black flex items-center justify-center relative overflow-hidden py-12 lg:py-0">
+                            <span className="split-text text-zinc-900/80 absolute right-4 top-4 lg:right-10 lg:top-10 select-none">BE</span>
+                            <div className="z-10 text-center sm:text-left p-6 sm:p-10 lg:p-12 max-w-md lg:mr-auto lg:translate-x-[20%]">
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-2 block">Server & Architecture</span>
+                                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-none mb-4">BACK<br />END</h2>
+                                <p className="text-zinc-400 font-medium text-sm sm:text-base leading-relaxed mb-6">Architecting robust systems, databases, and high-performance server logic.</p>
+                                <button onClick={() => navigate('/projects')} className="border-b-2 border-white text-white font-extrabold uppercase tracking-widest text-xs sm:text-sm py-1.5 hover:border-primary hover:text-primary transition-all">View Projects &rarr;</button>
+                            </div>
+                        </div>
+
+                        {/* Desktop Split Avatar */}
+                        <div className="hidden lg:flex absolute inset-0 justify-center items-end pointer-events-none z-20 overflow-hidden">
+                            <div className="relative w-full max-w-5xl h-full flex items-end justify-center">
+                                <div className="relative w-full h-[86%]">
+                                    <div
+                                        className="absolute inset-0 bg-center bg-contain bg-no-repeat bg-bottom z-10 mono-half-desktop"
+                                        style={{ backgroundImage: "url('images/8.png')", filter: "grayscale(100%)" }}
                                     ></div>
-                                    <div 
-                                        className="absolute inset-0 bg-center bg-contain bg-no-repeat bg-bottom z-10 color-half-desktop" 
-                                        style={{backgroundImage: "url('images/8.png')"}}
+                                    <div
+                                        className="absolute inset-0 bg-center bg-contain bg-no-repeat bg-bottom z-10 color-half-desktop"
+                                        style={{ backgroundImage: "url('images/8.png')" }}
                                     ></div>
                                 </div>
                             </div>
@@ -281,33 +408,33 @@
                 <div className="flex flex-col min-h-screen bg-black">
                     <Navigation />
                     <main className="flex-grow pt-20">
-                        <section className="flex flex-col lg:flex-row h-auto lg:h-[calc(100vh-80px)] w-full bg-black">
+                        <section className="flex flex-col lg:flex-row h-auto lg:min-h-[calc(100vh-80px)] w-full bg-black">
                             {/* Left Side: Frontend */}
-                            <section className="relative w-full lg:w-1/2 bg-white flex flex-col justify-center px-12 lg:px-20 py-20 lg:py-0 overflow-hidden border-b lg:border-b-0 lg:border-r border-black">
+                            <section className="relative w-full lg:w-1/2 bg-white flex flex-col justify-center px-8 sm:px-12 lg:px-20 py-16 lg:py-12 overflow-hidden border-b lg:border-b-0 lg:border-r border-black">
                                 <div className="absolute -left-10 top-1/2 -translate-y-1/2 select-none pointer-events-none hidden lg:block">
                                     <h1 className="text-[25rem] font-black leading-none text-outline-black opacity-5">FE</h1>
                                 </div>
-                                <div className="relative z-10 space-y-12">
-                                    <div className="space-y-4">
-                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-black">Frontend Development</span>
-                                        <h2 className="text-5xl lg:text-6xl font-black text-black leading-none">CRAFTING<br/>INTERFACES</h2>
+                                <div className="relative z-10 space-y-10">
+                                    <div className="space-y-3">
+                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-primary">Frontend Development</span>
+                                        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black leading-none">CRAFTING<br />INTERFACES</h2>
                                     </div>
                                     <div className="grid grid-cols-1 gap-6 max-w-md">
                                         {[
-                                            {icon: 'layers', color: '#00A3FF', title: 'Stitch UI', desc: 'Atomic Design Systems & Libraries'},
-                                            {icon: 'category', color: '#F24E1E', title: 'Figma', desc: 'Prototyping & Visual Design Systems'},
-                                            {icon: 'code_blocks', color: '#E34F26', title: 'HTML5 / CSS3', desc: 'Responsive Layouts & Semantics'},
-                                            {icon: 'waves', color: '#06B6D4', title: 'Tailwind CSS', desc: 'Utility-first styling & Prototyping'}
+                                            { icon: 'layers', color: '#00A3FF', title: 'Stitch UI', desc: 'Atomic Design Systems & Libraries' },
+                                            { icon: 'category', color: '#F24E1E', title: 'Figma', desc: 'Prototyping & Visual Design Systems' },
+                                            { icon: 'code_blocks', color: '#E34F26', title: 'HTML5 / CSS3 / JSX', desc: 'Responsive Layouts & Semantics' },
+                                            { icon: 'waves', color: '#06B6D4', title: 'Tailwind CSS', desc: 'Utility-first styling & Prototyping' }
                                         ].map((skill, idx) => (
-                                            <div key={idx} className="group border-b border-black pb-4 flex justify-between items-end">
+                                            <div key={idx} className="group border-b border-black/20 pb-4 flex justify-between items-end hover:border-black transition-colors">
                                                 <div className="flex items-start gap-4">
-                                                    <span className="material-symbols-outlined text-3xl" style={{color: skill.color, fontVariationSettings: "'FILL' 1"}}>{skill.icon}</span>
+                                                    <span className="material-symbols-outlined text-3xl" style={{ color: skill.color, fontVariationSettings: "'FILL' 1" }}>{skill.icon}</span>
                                                     <div className="space-y-1">
                                                         <h3 className="text-xl lg:text-2xl font-bold text-black uppercase">{skill.title}</h3>
                                                         <p className="text-xs lg:text-sm text-black/60 font-medium">{skill.desc}</p>
                                                     </div>
                                                 </div>
-                                                <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform" style={{color: skill.color}}>arrow_forward</span>
+                                                <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform" style={{ color: skill.color }}>arrow_forward</span>
                                             </div>
                                         ))}
                                     </div>
@@ -315,23 +442,23 @@
                             </section>
 
                             {/* Right Side: Backend */}
-                            <section className="relative w-full lg:w-1/2 bg-black flex flex-col justify-center px-12 lg:px-20 py-20 lg:py-0 overflow-hidden">
+                            <section className="relative w-full lg:w-1/2 bg-black flex flex-col justify-center px-8 sm:px-12 lg:px-20 py-16 lg:py-12 overflow-hidden">
                                 <div className="absolute -right-10 top-1/2 -translate-y-1/2 select-none pointer-events-none hidden lg:block">
                                     <h1 className="text-[25rem] font-black leading-none text-outline-white opacity-10">BE</h1>
                                 </div>
-                                <div className="relative z-10 space-y-12">
-                                    <div className="space-y-4">
-                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-white/50">Backend Architecture</span>
-                                        <h2 className="text-5xl lg:text-6xl font-black text-white leading-none">BUILDING<br/>SYSTEMS</h2>
+                                <div className="relative z-10 space-y-10">
+                                    <div className="space-y-3">
+                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-primary">Backend Architecture</span>
+                                        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-none">BUILDING<br />SYSTEMS</h2>
                                     </div>
                                     <div className="grid grid-cols-1 gap-6 max-w-md">
                                         {[
-                                            {icon: 'settings_ethernet', title: '.NET Core', desc: 'Robust Enterprise API Development', num: '01'},
-                                            {icon: 'database', title: 'SQL / MySQL', desc: 'Relational Data Modeling & Optimization', num: '02'},
-                                            {icon: 'package_2', title: 'Docker', desc: 'Containerization & Microservices', num: '03'},
-                                            {icon: 'psychology', title: 'AI Gemini', desc: 'LLM Integration & Prompt Engineering', num: '04'}
+                                            { icon: 'settings_ethernet', title: '.NET Core', desc: 'Robust Enterprise API Development', num: '01' },
+                                            { icon: 'database', title: 'SQL / MySQL', desc: 'Relational Data Modeling & Optimization', num: '02' },
+                                            { icon: 'package_2', title: 'Docker', desc: 'Containerization & Microservices', num: '03' },
+                                            { icon: 'psychology', title: 'AI Integration', desc: 'LLM Integration & Prompt Engineering', num: '04' }
                                         ].map((skill, idx) => (
-                                            <div key={idx} className="group border-b border-white/20 pb-4 flex justify-between items-end">
+                                            <div key={idx} className="group border-b border-white/20 pb-4 flex justify-between items-end hover:border-white transition-colors">
                                                 <div className="flex items-start gap-4">
                                                     <span className="material-symbols-outlined text-white text-3xl">{skill.icon}</span>
                                                     <div className="space-y-1">
@@ -354,56 +481,66 @@
 
         const ProjectsScreen = () => {
             const projects = [
-               {
-            href: "https://github.com/boomhuyxt/App_QL_kho.git",
-            title: "Warehouse Management System",
-            tags: "WinFrom/ C# / SQLserver",
-            image: "images/Quan-ly-kho-bang-QR-Code.jpg"
-        },
-        {
-            href: "https://github.com/boomhuyxt/ql_nhanSW.git", 
-            title: "HUMAN RESOURCES MANAGEMENT AI",
-            tags: "C# / XAML / SQLserver",
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDYeUi9qVK8Pwl-E1WW7mUg7J-jtCVUnluEgL2i7CneuE52b4eNoxaXELlNaJybybmbHNdlsqnoYwiiK7oBulCKy1s5l_aUKYfOTR4qS3nqfosa0RPCa1mKztbNexJHFzwe9HLbFbQ1pnDAv_Cpsw2zgicN--KDeoKkBIdCkMyEcq5gGHVYp0BFmw8Qb5jVb0c9McK7raCVOoV6bICZXVSjQrJ1r-TIKjAr71SYoI8SYDF7kzIXHA9wRBqYGW5FsCkbKzOMO4IfVNI"
-        },
-        {
-            href: "https://github.com/boomhuyxt",
-            title: "Stream Engine",
-            tags: "GO / REDIS / WEBSOCKETS",
-            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCcDKRi1Lf2Y9Q0v-B9hko5vGqoKyP8aF_F5-N-TI2oM5EeELLW51hEvicUjMrPtu8XA5yTB8fv1KnpkJIVLqWdFdNhYWR7tmHUZCg3u1KmGbGH1c4_AlxzuGoy52Fktl-Tg_QtdTUPnwgmrN1qc7_HhwLGgJQp8gejwA-4Bnkcw8egliV4NHWuqZ3YELXt-nUYOyhp1pEqgtckkF6q6anADcwZ3tMzfy-5nOV9QsDVj2LqMOAY2wsM5Bt8sUGmipCqgTq5KW0FQxw"
-        }
+                {
+                    href: "https://github.com/boomhuyxt/App_QL_kho.git",
+                    title: "Warehouse Management System",
+                    tags: "WinForms / C# / SQL Server",
+                    desc: "Automated warehouse inventory management system with QR Code scanning and detailed stock reports.",
+                    image: "images/Quan-ly-kho-bang-QR-Code.jpg"
+                },
+                {
+                    href: "https://github.com/boomhuyxt/ql_nhanSW.git", 
+                    title: "Kernel Core V2",
+                    tags: "Rust / Docker / Kubernetes",
+                    desc: "High-performance microservices backend architecture with containerized deployment.",
+                    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1000&auto=format&fit=crop"
+                },
+                {
+                    href: "https://github.com/boomhuyxt",
+                    title: "Stream Engine",
+                    tags: "Go / Redis / WebSockets",
+                    desc: "Ultra-low-latency real-time stream processing engine with Redis Pub/Sub integration.",
+                    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop"
+                }
             ];
 
             return (
-                <div className="flex flex-col min-h-screen">
+                <div className="flex flex-col min-h-screen bg-black text-white">
                     <Navigation />
-                    <main className="min-h-screen pt-40 pb-32">
-                        <div className="max-w-7xl mx-auto px-6">
-                            <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-16 gap-8">
-                                <h3 className="text-7xl lg:text-8xl font-black tracking-tighter">PROJECTS</h3>
-                                <p className="text-black dark:text-white font-bold uppercase tracking-widest pb-4">Selected Works 2024</p>
+                    <main className="min-h-screen pt-28 lg:pt-36 pb-24">
+                        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+                            <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-16 gap-6 border-b border-white/10 pb-8">
+                                <div>
+                                    <span className="text-xs font-bold uppercase tracking-[0.4em] text-primary block mb-2">Selected Works 2025</span>
+                                    <h3 className="text-5xl sm:text-6xl lg:text-8xl font-black tracking-tighter">PROJECTS</h3>
+                                </div>
+                                <p className="text-white/60 font-mono text-sm uppercase tracking-widest">High Impact Software & Architecture</p>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
                                 {projects.map((project, idx) => (
-                                    <div 
+                                    <a 
                                         key={idx} 
-                                        className="project-card group cursor-pointer"
-                                        onClick={() => window.open(project.href, '_blank')}
+                                        href={project.href} 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="project-card group cursor-pointer block no-underline text-inherit bg-zinc-900/60 border border-white/10 rounded-2xl p-4 card-hover-effect"
                                     >
-                                        <div className="overflow-hidden aspect-[4/3] bg-black/5 dark:bg-white/5 mb-6 rounded-lg">
-                                            <div 
-                                                className="w-full h-full bg-cover bg-center project-image" 
-                                                style={{backgroundImage: `url('${project.image}')`}}
+                                        <div className="overflow-hidden aspect-[16/10] bg-zinc-800 mb-6 rounded-xl relative">
+                                            <div
+                                                className="w-full h-full bg-cover bg-center project-image"
+                                                style={{ backgroundImage: `url('${project.image}')` }}
                                             ></div>
                                         </div>
-                                        <div className="flex justify-between items-start">
-                                            <div>
-                                                <h3 className="text-2xl font-bold uppercase dark:text-white group-hover:text-primary transition-colors">{project.title}</h3>
-                                                <p className="text-xs font-bold tracking-widest opacity-60 mt-1 dark:text-white/60">{project.tags}</p>
+                                        <div className="px-2 pb-2">
+                                            <span className="text-xs font-mono text-primary font-bold block mb-2 uppercase">{project.tags}</span>
+                                            <h3 className="text-xl font-bold uppercase text-white group-hover:text-primary transition-colors mb-2">{project.title}</h3>
+                                            <p className="text-xs text-zinc-400 font-normal leading-relaxed mb-4">{project.desc}</p>
+                                            <div className="flex justify-between items-center text-xs font-bold text-white/80 pt-3 border-t border-white/10">
+                                                <span>View Repository</span>
+                                                <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform group-hover:text-primary">arrow_forward</span>
                                             </div>
-                                            <span className="material-symbols-outlined group-hover:translate-x-2 transition-transform group-hover:text-primary dark:text-white">arrow_forward</span>
                                         </div>
-                                    </div>
+                                    </a>
                                 ))}
                             </div>
                         </div>
@@ -413,103 +550,88 @@
             );
         };
 
-const ContactScreen = () => {
-    return (
-        <div className="flex flex-col min-h-screen">
-            <Navigation />
-            <main className="min-h-screen pt-20 flex flex-col md:flex-row">
-                <section className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col justify-center p-8 md:p-24 border-b md:border-b-0 md:border-r border-slate-900/10 dark:border-slate-100/10 bg-white dark:bg-black">
-                    <div className="max-w-md">
-                        <span className="text-xs font-bold uppercase tracking-[0.3em] mb-4 block text-black dark:text-white">Connections</span>
-                        <h2 className="text-5xl md:text-8xl font-black tracking-tighter mb-8 leading-none italic dark:text-white">LET'S<br />TALK.</h2>
-                        <p className="text-lg font-light leading-relaxed mb-12 opacity-70 dark:text-zinc-300">
-                            Exploring the boundaries of minimalism and high-contrast digital experiences. Reach out for collaborations or just to say hello.
-                        </p>
-                        <div className="grid grid-cols-1 gap-8">
-                            <a 
-                               
-                                className="group flex items-center gap-6 p-4 border border-black dark:border-white rounded-lg transition-all cursor-pointer bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-900 no-underline"
-                            >
-                                <span className="material-symbols-outlined text-4xl text-black dark:text-white">alternate_email</span>
-                                <div>
-                                    <p className="text-xs font-bold uppercase tracking-widest opacity-50 dark:text-white">Email</p>
-                                    <p className="text-xl font-bold tracking-tight dark:text-white">boomhuyxt@gmail.com</p>
-                                </div>
-                            </a>
-                            <a 
-                                href="https://github.com/boomhuyxt" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="group flex items-center gap-6 p-4 border border-black dark:border-white rounded-lg transition-all cursor-pointer bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-900 no-underline"
-                            >
-                                <span className="material-symbols-outlined text-4xl text-black dark:text-white">terminal</span>
-                                <div>
-                                    <p className="text-xs font-bold uppercase tracking-widest opacity-50 dark:text-white">GitHub</p>
-                                    <p className="text-xl font-bold tracking-tight dark:text-white">@boomhuyxt</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-                <section className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col justify-center p-8 md:p-24 bg-white">
-                    <div className="max-w-md">
-                        <div className="space-y-12">
-                            <a 
-                                href="https://www.linkedin.com/in/monodesign" 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                className="group block no-underline"
-                            >
-                                <div className="flex items-center justify-between border-b border-black pb-4 group-hover:pl-4 transition-all">
-                                    <div className="flex items-center gap-4">
-                                        <span className="material-symbols-outlined text-3xl text-black">work</span>
-                                        <span className="text-2xl font-bold tracking-tighter uppercase text-black">LinkedIn</span>
-                                    </div>
-                                    <span className="material-symbols-outlined transform group-hover:rotate-45 transition-transform text-black">arrow_outward</span>
-                                </div>
-                                <p className="text-sm font-medium mt-2 opacity-50 text-zinc-600">/in/monodesign</p>
-                            </a>
-                            <a 
-                                href="https://www.facebook.com/huy.hu.506867" 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                className="group block no-underline"
-                            >
-                                <div className="flex items-center justify-between border-b border-black pb-4 group-hover:pl-4 transition-all">
-                                    <div className="flex items-center gap-4">
-                                        <span className="material-symbols-outlined text-3xl text-black">public</span>
-                                        <span className="text-2xl font-bold tracking-tighter uppercase text-black">FaceBook</span>
-                                    </div>
-                                    <span className="material-symbols-outlined transform group-hover:rotate-45 transition-transform text-black">arrow_outward</span>
-                                </div>
-                                <p className="text-sm font-medium mt-2 opacity-50 text-zinc-600">@Huy hu</p>
-                            </a>
-                            <div className="pt-12 grid grid-cols-2 gap-8">
-                                <div>
-                                    <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-black">Office</h4>
-                                    <p className="text-sm leading-relaxed opacity-70 italic text-zinc-800">101 Void Street,<br />THUC DUC, HCM CITY</p>
-                                </div>
-                                <div>
-                                    <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-black">Hours</h4>
-                                    <p className="text-sm leading-relaxed opacity-70 italic text-zinc-800">00:00 — 24:00<br />Always Open</p>
+        const ContactScreen = () => {
+            return (
+                <div className="flex flex-col min-h-screen bg-black">
+                    <Navigation />
+                    <main className="min-h-screen pt-20 flex flex-col md:flex-row">
+                        <section className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col justify-center p-8 md:p-16 lg:p-24 border-b md:border-b-0 md:border-r border-white/10 bg-black text-white">
+                            <div className="max-w-md mx-auto md:mx-0">
+                                <span className="text-xs font-bold uppercase tracking-[0.4em] mb-4 block text-primary">Connections</span>
+                                <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-none italic text-white">LET'S<br />TALK.</h2>
+                                <p className="text-base sm:text-lg font-light leading-relaxed mb-10 text-white/80">
+                                    Exploring the boundaries of minimalism and high-contrast digital experiences. Reach out for collaborations or just to say hello.
+                                </p>
+                                <div className="grid grid-cols-1 gap-6">
+                                    <a 
+                                        href="mailto:boomhuyxt@gmail.com"
+                                        className="group flex items-center gap-6 p-4 border border-white/20 rounded-xl transition-all cursor-pointer bg-zinc-950 hover:bg-zinc-900 hover:border-primary no-underline text-white shadow-lg"
+                                    >
+                                        <span className="material-symbols-outlined text-4xl text-primary">alternate_email</span>
+                                        <div>
+                                            <p className="text-xs font-bold uppercase tracking-widest text-white/60">Email</p>
+                                            <p className="text-lg font-bold tracking-tight text-white group-hover:text-primary transition-colors">boomhuyxt@gmail.com</p>
+                                        </div>
+                                    </a>
+                                    <a 
+                                        href="https://github.com/boomhuyxt" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="group flex items-center gap-6 p-4 border border-white/20 rounded-xl transition-all cursor-pointer bg-zinc-950 hover:bg-zinc-900 hover:border-primary no-underline text-white shadow-lg"
+                                    >
+                                        <span className="material-symbols-outlined text-4xl text-primary">terminal</span>
+                                        <div>
+                                            <p className="text-xs font-bold uppercase tracking-widest text-white/60">GitHub</p>
+                                            <p className="text-lg font-bold tracking-tight text-white group-hover:text-primary transition-colors">@boomhuyxt</p>
+                                        </div>
+                                    </a>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </section>
-            </main>
-            <Footer />
-        </div>
-    );
-};
+                        </section>
+                        <section className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col justify-center p-8 md:p-16 lg:p-24 bg-white text-black">
+                            <div className="max-w-md mx-auto md:mx-0">
+                                <div className="space-y-10">
+                                    <a 
+                                        href="https://www.facebook.com/huy.hu.506867" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="group block no-underline text-inherit"
+                                    >
+                                        <div className="flex items-center justify-between border-b border-black/20 pb-4 group-hover:border-primary group-hover:pl-2 transition-all">
+                                            <div className="flex items-center gap-4">
+                                                <span className="material-symbols-outlined text-3xl text-primary">public</span>
+                                                <span className="text-2xl font-bold tracking-tighter uppercase text-black group-hover:text-primary transition-colors">FaceBook</span>
+                                            </div>
+                                            <span className="material-symbols-outlined transform group-hover:rotate-45 group-hover:text-primary transition-transform text-black">arrow_outward</span>
+                                        </div>
+                                        <p className="text-sm font-medium mt-2 opacity-60 text-zinc-700">@Huy hu</p>
+                                    </a>
 
-        // --- App Shell ---
+                                    <div className="pt-8 grid grid-cols-2 gap-8 border-t border-black/10">
+                                        <div>
+                                            <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-primary">Office</h4>
+                                            <p className="text-sm leading-relaxed text-zinc-800 font-medium">101 Void Street,<br />Thu Duc, HCM City</p>
+                                        </div>
+                                        <div>
+                                            <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-primary">Hours</h4>
+                                            <p className="text-sm leading-relaxed text-zinc-800 font-medium">00:00 — 24:00<br />Always Open</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // --- App Shell & Routing ---
 
         const App = () => {
             const { pathname } = useLocation();
-
-            useEffect(() => {
-                window.scrollTo(0, 0);
+            useEffect(() => { 
+                window.scrollTo({ top: 0, behavior: 'smooth' }); 
             }, [pathname]);
 
             return (
@@ -525,12 +647,14 @@ const ContactScreen = () => {
         };
 
         const container = document.getElementById('root');
-        const root = createRoot(container);
-        root.render(
-            <MemoryRouter>
-                <App />
-            </MemoryRouter>
-        );
+        if (container) {
+            const root = createRoot(container);
+            root.render(
+                <HashRouter>
+                    <App />
+                </HashRouter>
+            );
+        }
     </script>
 </body>
 </html>
