@@ -231,8 +231,8 @@
             email: "boomhuyxt@gmail.com",
             facebook: "https://www.facebook.com/huy.hu.506867/",
             facebookLabel: "huy.hu.506867",
-            portfolio: "https://gia-huy-portfolio.vercel.app",
-            portfolioLabel: "gia-huy-portfolio.vercel.app",
+            linkedin: "https://www.linkedin.com/in/huy-gia-5a8282435/",
+            linkedinLabel: "huy-gia-5a8282435",
             github: "https://github.com/boomhuyxt",
             githubLabel: "@boomhuyxt",
             summary: "Fullstack Developer tập trung vào Frontend UI/UX và Backend Architecture, kết hợp tư duy thiết kế giao diện tối giản, độ tương phản cao với khả năng xây dựng hệ thống máy chủ vững chắc và hiệu năng cao. Có nền tảng phát triển giao diện hiện đại chuẩn responsive, xây dựng API doanh nghiệp với .NET Core / C#, mô hình hóa cơ sở dữ liệu quan hệ, triển khai container hóa bằng Docker và tích hợp AI / LLM."
@@ -506,7 +506,7 @@
                     <div className="flex gap-8">
                         <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                         <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
-                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a>
+                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     </div>
                     <div className="flex items-center gap-3">
                         <div className="w-8 h-px bg-white/40"></div>
@@ -675,6 +675,10 @@
                                         <a href={PROFILE.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold bg-zinc-900 border border-white/15 text-white hover:border-primary hover:text-primary px-3.5 py-2 rounded-lg transition-colors">
                                             <span className="material-symbols-outlined text-base text-primary">public</span>
                                             Facebook
+                                        </a>
+                                        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold bg-zinc-900 border border-white/15 text-white hover:border-primary hover:text-primary px-3.5 py-2 rounded-lg transition-colors">
+                                            <i className="bi bi-linkedin text-base text-primary leading-none"></i>
+                                            LinkedIn
                                         </a>
                                     </div>
                                 </div>
@@ -1002,19 +1006,19 @@
                                     </a>
 
                                     <a
-                                        href={PROFILE.portfolio}
+                                        href={PROFILE.linkedin}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="group block no-underline text-inherit"
                                     >
                                         <div className="flex items-center justify-between border-b border-black/20 pb-4 group-hover:border-primary group-hover:pl-2 transition-all">
                                             <div className="flex items-center gap-4">
-                                                <span className="material-symbols-outlined text-3xl text-primary">language</span>
-                                                <span className="text-2xl font-bold tracking-tighter uppercase text-black group-hover:text-primary transition-colors">Portfolio</span>
+                                                <i className="bi bi-linkedin text-3xl text-primary leading-none"></i>
+                                                <span className="text-2xl font-bold tracking-tighter uppercase text-black group-hover:text-primary transition-colors">LinkedIn</span>
                                             </div>
                                             <span className="material-symbols-outlined transform group-hover:rotate-45 group-hover:text-primary transition-transform text-black">arrow_outward</span>
                                         </div>
-                                        <p className="text-sm font-medium mt-2 opacity-60 text-zinc-700">{PROFILE.portfolioLabel}</p>
+                                        <p className="text-sm font-medium mt-2 opacity-60 text-zinc-700">{PROFILE.linkedinLabel}</p>
                                     </a>
 
                                     <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-black/10">
