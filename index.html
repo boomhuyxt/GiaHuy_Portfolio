@@ -1,10 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="vi" class="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gia Huy | Developer Portfolio</title>
-    <meta name="description" content="Portfolio of Gia Huy - Fullstack Developer specializing in Frontend UI/UX and Backend Architecture (.NET, C#, SQL Server, Docker, Rust, Go)." />
+    <title>Diệp Gia Huy | Fullstack Developer Portfolio</title>
+    <meta name="description" content="Portfolio của Diệp Gia Huy - Fullstack Developer tập trung vào Frontend UI/UX và Backend Architecture (Node.js, .NET Core, C#, PostgreSQL, SQL Server, MySQL, Docker, Rust, AI/LLM)." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
     <!-- Google Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,6 +49,9 @@
     <!-- Custom CSS Styles -->
     <style>
         /* Base typography reset */
+        html {
+            overflow-x: hidden;
+        }
         body {
             font-family: 'Public Sans', sans-serif !important;
             background-color: #000000;
@@ -59,7 +67,7 @@
 
         /* Glassmorphism Header */
         header, .navbar, .glass-header {
-            background: rgba(0, 0, 0, 0.85) !important;
+            background: rgba(0, 0, 0, 0.88) !important;
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
@@ -73,27 +81,34 @@
         }
 
         header nav a:hover,
+        header nav button:hover,
         .navbar-nav .nav-link:hover {
             color: #ec5b13 !important;
             text-shadow: 0 0 10px rgba(236, 91, 19, 0.8);
         }
 
+        header nav a.text-primary-active,
+        header nav button.text-primary-active,
         .text-primary-active {
             color: #ec5b13 !important;
+            text-shadow: 0 0 10px rgba(236, 91, 19, 0.6);
         }
 
         /* Responsive Split Avatar for Desktop vs Mobile */
         @media (min-width: 992px) {
-            /* Desktop: Left Grayscale (0 - 50%), Right Color (50% - 100%) */
-            .mono-half-desktop {
+            /* Desktop: Left Color (0 - 50% / FE), Right Grayscale (50% - 100% / BE) */
+            .color-half-desktop {
                 display: block !important;
                 -webkit-clip-path: inset(0 50% 0 0);
                 clip-path: inset(0 50% 0 0);
+                filter: none;
             }
 
-            .color-half-desktop {
+            .mono-half-desktop {
+                display: block !important;
                 -webkit-clip-path: inset(0 0 0 50%);
                 clip-path: inset(0 0 0 50%);
+                filter: grayscale(100%);
             }
         }
 
@@ -106,7 +121,19 @@
             .color-half-desktop {
                 -webkit-clip-path: none !important;
                 clip-path: none !important;
+                filter: none;
             }
+        }
+
+        /* Outline Watermark Typography */
+        .text-outline-black {
+            color: transparent;
+            -webkit-text-stroke: 2px #000000;
+        }
+
+        .text-outline-white {
+            color: transparent;
+            -webkit-text-stroke: 2px #ffffff;
         }
 
         /* Tech Rain Animations */
@@ -116,10 +143,10 @@
                 opacity: 0;
             }
             10% {
-                opacity: 0.4;
+                opacity: 0.35;
             }
             90% {
-                opacity: 0.4;
+                opacity: 0.35;
             }
             100% {
                 transform: translateY(110vh) rotate(360deg);
@@ -193,7 +220,204 @@
     <script type="text/babel">
         const { useState, useEffect } = React;
         const { createRoot } = ReactDOM;
-        const { HashRouter, Routes, Route, Link, NavLink, useNavigate, useLocation } = ReactRouterDOM;
+        const { HashRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+        // --- Profile Data (synced from CV) ---
+
+        const PROFILE = {
+            name: "Diệp Gia Huy",
+            role: "Fullstack Developer — Frontend UI/UX & Backend Architecture",
+            location: "Thủ Đức, TP. Hồ Chí Minh",
+            email: "boomhuyxt@gmail.com",
+            facebook: "https://www.facebook.com/huy.hu.506867/",
+            facebookLabel: "huy.hu.506867",
+            portfolio: "https://gia-huy-portfolio.vercel.app",
+            portfolioLabel: "gia-huy-portfolio.vercel.app",
+            github: "https://github.com/boomhuyxt",
+            githubLabel: "@boomhuyxt",
+            summary: "Fullstack Developer tập trung vào Frontend UI/UX và Backend Architecture, kết hợp tư duy thiết kế giao diện tối giản, độ tương phản cao với khả năng xây dựng hệ thống máy chủ vững chắc và hiệu năng cao. Có nền tảng phát triển giao diện hiện đại chuẩn responsive, xây dựng API doanh nghiệp với .NET Core / C#, mô hình hóa cơ sở dữ liệu quan hệ, triển khai container hóa bằng Docker và tích hợp AI / LLM."
+        };
+
+        const EXPERIENCE = [
+            {
+                title: 'Giải Khuyến khích — Cuộc thi "Xây dựng Hệ điều hành Doanh nghiệp số AI"',
+                date: "10/2026",
+                organizer: "Khoa Công nghệ thông tin (HUTECH) & Công ty TNHH Giáo dục Tin học Sao Việt",
+                highlights: [
+                    "Lọt vào Vòng Chung kết (Top 8 đội thi) và đạt Giải Khuyến khích với giải pháp ứng dụng AI tự động hóa quy trình vận hành doanh nghiệp.",
+                    "Trực tiếp tham gia phát triển sản phẩm, trình bày và phản biện trước Ban Giám khảo về bài toán thực tế, bảo mật dữ liệu và tính khả thi triển khai."
+                ],
+                links: [
+                    {
+                        label: "Ảnh trao giải",
+                        icon: "photo_library",
+                        href: "https://drive.google.com/file/d/1sVi4oHOqC7XGRYCR9JYxecXaBVbXt4Hz/view?usp=drive_link"
+                    },
+                    {
+                        label: "Báo Saostar",
+                        icon: "article",
+                        href: "https://www.saostar.vn/sao-hoc-duong/tu-dong-hoa-van-hanh-doanh-nghiep-it-ers-hutech-chinh-phuc-bai-toan-202610050943479348.html"
+                    }
+                ]
+            }
+        ];
+
+        const EDUCATION = {
+            school: "HUTECH — Đại học Công nghệ TP.HCM",
+            period: "2023 – 2027",
+            major: "Công nghệ phần mềm",
+            gpa: "3.2/4.0"
+        };
+
+        const CERTIFICATIONS = [
+            {
+                title: "IBM DevOps and Software Engineering Professional Certificate",
+                issuer: "IBM / Cognitive Class",
+                date: "12/2026",
+                href: "https://cognitiveclass.ai/certificates/30113bdf-f1f4-4602-9116-10ba1e35a6b7",
+                icon: "verified"
+            },
+            {
+                title: "Containers & Kubernetes Essentials",
+                issuer: "IBM / Credly",
+                date: "12/2026",
+                href: "https://www.credly.com/badges/7bafb996-17f4-4fdb-b864-0490eb9508c9/public_url",
+                icon: "deployed_code"
+            },
+            {
+                title: "Data Science 101 (DS0101EN)",
+                issuer: "IBM / Cognitive Class",
+                date: "10/2025",
+                href: "https://courses.cognitiveclass.ai/certificates/4d669efa75054e14805c21684d4ce83f",
+                icon: "analytics"
+            }
+        ];
+
+        const FRONTEND_SKILLS = [
+            { icon: 'code_blocks', color: '#E34F26', title: 'HTML5 / CSS3 / JSX', desc: 'Giao diện hiện đại chuẩn responsive & semantic' },
+            { icon: 'waves', color: '#06B6D4', title: 'Tailwind CSS', desc: 'Utility-first styling & Prototyping' },
+            { icon: 'layers', color: '#00A3FF', title: 'Stitch UI', desc: 'Atomic Design Systems & Libraries' },
+            { icon: 'category', color: '#F24E1E', title: 'Figma', desc: 'Prototyping & Visual Design Systems' }
+        ];
+
+        const BACKEND_SKILLS = [
+            { icon: 'hub', title: 'Node.js', desc: 'Clean Architecture, Express, REST API & AI Routing', num: '01' },
+            { icon: 'settings_ethernet', title: '.NET Core / C# / WinForms', desc: 'Enterprise API Development & Desktop Apps', num: '02' },
+            { icon: 'memory', title: 'Rust', desc: 'Hệ thống backend hiệu năng cao', num: '03' },
+            { icon: 'api', title: 'Microservices & REST API', desc: 'Kiến trúc hệ thống vững chắc & mở rộng', num: '04' },
+            { icon: 'psychology', title: 'AI Integration', desc: 'LLM Integration, Prompt Engineering & RAG', num: '05' }
+        ];
+
+        const INFRA_SKILLS = [
+            { icon: 'devicon-postgresql-plain', color: '#60A5FA', title: 'PostgreSQL', desc: 'Relational Data Modeling, Optimization & Supabase (pgvector)', num: '01' },
+            { icon: 'devicon-microsoftsqlserver-plain', color: '#EF4444', title: 'SQL Server', desc: 'Relational Data Modeling & Optimization', num: '02' },
+            { icon: 'devicon-mysql-plain', color: '#38BDF8', title: 'MySQL', desc: 'Relational Data Modeling & Optimization', num: '03' },
+            { icon: 'devicon-docker-plain', color: '#2496ED', title: 'Docker', desc: 'Containerization & Microservices', num: '04' }
+        ];
+
+        const PROJECTS = [
+            {
+                id: "karik",
+                period: "08/2026 – 10/2026",
+                title: "AI Brain Karik",
+                tags: ["Node.js", "Express", "JavaScript", "Python", "Supabase (pgvector)", "Multi-LLM APIs", "GitHub Webhooks"],
+                highlights: [
+                    "Xây dựng backend Node.js (Clean Architecture) với AI Multi-Model Router định tuyến nhiều LLM (Gemini, OpenAI, Claude, Groq), theo dõi token/chi phí và Hybrid Image Studio.",
+                    "Phát triển hệ thống RAG trên Supabase (pgvector) đồng bộ hai chiều với Obsidian Vault qua GitHub Webhooks, tích hợp TTS và gửi email tự động qua SMTP."
+                ],
+                repo: "https://github.com/boomhuyxt/Karik-ai-brain",
+                demo: "https://www.karik.io.vn",
+                demoLabel: "karik.io.vn",
+                visual: "karik"
+            },
+            {
+                id: "hrm",
+                period: "03/2026 – 06/2026",
+                title: "Web Quản Lý Nhân Sự (Atelier HRM)",
+                tags: ["ASP.NET Core", "C#", "PostgreSQL (Supabase Vector)", "Gemini API", "Docker"],
+                highlights: [
+                    "Xây dựng web quản lý nhân sự (phân quyền JWT) tích hợp chấm công FaceID dùng AI Embedding và Supabase Vector DB.",
+                    "Phát triển trợ lý ảo AI (Semantic Search nội quy), chat nội bộ realtime và triển khai Docker trên Railway."
+                ],
+                repo: "https://github.com/boomhuyxt/Web_quan_ly_nhan_su",
+                demo: "https://webquanlynhansu-production.up.railway.app/",
+                demoLabel: "Railway",
+                visual: "hrm"
+            },
+            {
+                id: "wms",
+                period: "12/2025 – 03/2026",
+                title: "Warehouse Management System",
+                tags: ["C#", "WinForms (.NET)", "SQL Server / MySQL", "QR Code"],
+                highlights: [
+                    "Xây dựng phần mềm quản lý kho hàng (nhập – xuất – kiểm kê) có phân quyền Admin/User.",
+                    "Tích hợp tạo/quét mã QR, thống kê doanh thu trực quan và xuất báo cáo Excel/PDF."
+                ],
+                repo: "https://github.com/boomhuyxt/App_QL_kho",
+                demo: null,
+                demoLabel: null,
+                image: "images/Quan-ly-kho-bang-QR-Code.jpg"
+            }
+        ];
+
+        const ProjectCover = ({ project }) => {
+            if (project.image) {
+                return (
+                    <div
+                        className="w-full h-full bg-cover bg-center project-image"
+                        style={{ backgroundImage: `url('${project.image}')` }}
+                    ></div>
+                );
+            }
+
+            if (project.visual === "karik") {
+                return (
+                    <div className="w-full h-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-black p-5 flex flex-col justify-between project-image relative overflow-hidden">
+                        <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-primary/20 blur-2xl"></div>
+                        <div className="flex items-center justify-between relative z-10">
+                            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary font-bold">Multi-LLM Router</span>
+                            <span className="material-symbols-outlined text-primary text-2xl">neurology</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 relative z-10">
+                            {["Gemini", "OpenAI", "Claude", "Groq"].map((llm, i) => (
+                                <div key={i} className="border border-white/15 bg-black/70 rounded-lg px-3 py-1.5 flex items-center justify-between">
+                                    <span className="text-[11px] font-bold text-white">{llm}</span>
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 relative z-10 border-t border-white/10 pt-2">
+                            <span>RAG / pgvector</span>
+                            <span>Obsidian Sync</span>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="w-full h-full bg-gradient-to-br from-zinc-950 via-neutral-900 to-zinc-800 p-5 flex flex-col justify-between project-image relative overflow-hidden">
+                    <div className="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-primary/20 blur-2xl"></div>
+                    <div className="flex items-center justify-between relative z-10">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary font-bold">Atelier HRM</span>
+                        <span className="material-symbols-outlined text-white text-2xl">face</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-3 relative z-10">
+                        <div className="w-14 h-14 rounded-2xl border-2 border-primary/80 bg-black/70 flex items-center justify-center">
+                            <span className="material-symbols-outlined text-primary text-3xl">badge</span>
+                        </div>
+                        <div className="space-y-1.5 text-left">
+                            <div className="text-[11px] font-bold text-white uppercase tracking-wider">FaceID Embedding</div>
+                            <div className="text-[10px] font-mono text-zinc-400">JWT &bull; Vector Search</div>
+                            <div className="text-[10px] font-mono text-primary">Realtime Chat &bull; Docker</div>
+                        </div>
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 relative z-10 border-t border-white/10 pt-2">
+                        <span>ASP.NET Core</span>
+                        <span>Railway Cloud</span>
+                    </div>
+                </div>
+            );
+        };
 
         // --- Shared Components ---
 
@@ -204,11 +428,21 @@
 
             const isActive = (path) => location.pathname === path;
 
+            const goToProfile = () => {
+                setMobileOpen(false);
+                if (location.pathname !== '/') {
+                    navigate('/', { state: { scrollTo: 'profile' } });
+                } else {
+                    const el = document.getElementById('profile');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
             return (
                 <header className={`fixed top-0 left-0 right-0 z-50 ${transparent ? 'bg-black/80 backdrop-blur-md' : 'glass-header'} border-b border-white/10 px-4 md:px-8 py-4`}>
                     <div className="max-w-7xl mx-auto flex items-center justify-between">
-                        <div 
-                            className="flex items-center gap-2 cursor-pointer transition-all hover:scale-[1.03] duration-300 transform" 
+                        <div
+                            className="flex items-center gap-2 cursor-pointer transition-all hover:scale-[1.03] duration-300 transform"
                             onClick={() => { setMobileOpen(false); navigate('/'); }}
                         >
                             <span className="material-symbols-outlined text-3xl font-black text-white drop-shadow">contrast</span>
@@ -216,11 +450,12 @@
                         </div>
 
                         {/* Desktop Nav */}
-                        <nav className="hidden md:flex items-center gap-8 lg:gap-12 text-sm font-extrabold uppercase tracking-widest text-white">
-                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/') ? 'text-primary' : 'text-white'}`} to="/">Home</Link>
-                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/skills') ? 'text-primary' : 'text-white'}`} to="/skills">Skills</Link>
-                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/projects') ? 'text-primary' : 'text-white'}`} to="/projects">Work</Link>
-                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/contact') ? 'text-primary' : 'text-white'}`} to="/contact">Contact</Link>
+                        <nav className="hidden md:flex items-center gap-6 lg:gap-10 text-sm font-extrabold uppercase tracking-widest text-white">
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/') ? 'text-primary-active' : 'text-white'}`} to="/">Home</Link>
+                            <button type="button" onClick={goToProfile} className="transition-all hover:text-primary drop-shadow uppercase font-extrabold tracking-widest text-sm text-white bg-transparent border-0 p-0 cursor-pointer">About</button>
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/skills') ? 'text-primary-active' : 'text-white'}`} to="/skills">Skills</Link>
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/projects') ? 'text-primary-active' : 'text-white'}`} to="/projects">Work</Link>
+                            <Link className={`transition-all hover:text-primary drop-shadow ${isActive('/contact') ? 'text-primary-active' : 'text-white'}`} to="/contact">Contact</Link>
                         </nav>
 
                         <div className="hidden md:block">
@@ -233,8 +468,8 @@
                         </div>
 
                         {/* Mobile Menu Toggle Button */}
-                        <button 
-                            onClick={() => setMobileOpen(!mobileOpen)} 
+                        <button
+                            onClick={() => setMobileOpen(!mobileOpen)}
                             className="md:hidden text-white p-2 rounded-lg focus:outline-none"
                             aria-label="Toggle Navigation"
                         >
@@ -247,10 +482,11 @@
                     {/* Mobile Nav Drawer */}
                     {mobileOpen && (
                         <nav className="md:hidden mt-4 pb-4 border-t border-white/10 flex flex-col gap-4 text-center font-bold uppercase tracking-widest text-sm bg-black/95 p-6 rounded-b-xl shadow-2xl">
-                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/">Home</Link>
-                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/skills') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/skills">Skills</Link>
-                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/projects') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/projects">Work</Link>
-                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/contact') ? 'text-primary' : 'text-white hover:text-primary'}`} to="/contact">Contact</Link>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/') ? 'text-primary-active' : 'text-white hover:text-primary'}`} to="/">Home</Link>
+                            <button type="button" onClick={goToProfile} className="py-2 uppercase font-bold tracking-widest text-sm text-white hover:text-primary bg-transparent border-0 cursor-pointer">About</button>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/skills') ? 'text-primary-active' : 'text-white hover:text-primary'}`} to="/skills">Skills</Link>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/projects') ? 'text-primary-active' : 'text-white hover:text-primary'}`} to="/projects">Work</Link>
+                            <Link onClick={() => setMobileOpen(false)} className={`py-2 ${isActive('/contact') ? 'text-primary-active' : 'text-white hover:text-primary'}`} to="/contact">Contact</Link>
                             <button
                                 onClick={() => { setMobileOpen(false); navigate('/contact'); }}
                                 className="bg-primary text-black px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-lg mt-2 w-full"
@@ -266,10 +502,11 @@
         const Footer = () => (
             <footer className="border-t border-white/10 p-6 md:p-8 bg-black text-white z-40 relative">
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-                    <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/70 m-0">© GiaHuy Developer. ALL RIGHTS RESERVED.</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70 m-0">&copy; 2026 Diệp Gia Huy &bull; GiaHuy Developer</p>
                     <div className="flex gap-8">
-                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href="#">Privacy</a>
-                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href="#">Terms</a>
+                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a className="text-xs font-bold uppercase tracking-[0.2em] text-white/60 hover:text-primary transition-colors" href={PROFILE.portfolio} target="_blank" rel="noopener noreferrer">Portfolio</a>
                     </div>
                     <div className="flex items-center gap-3">
                         <div className="w-8 h-px bg-white/40"></div>
@@ -285,24 +522,28 @@
             const navigate = useNavigate();
             const [rainItems, setRainItems] = useState([]);
             const techIcons = [
-                { icon: 'devicon-css3-plain', color: '#1572B6' },
-                { icon: 'devicon-csharp-plain', color: '#239120' },
                 { icon: 'devicon-html5-plain', color: '#E34F26' },
-                { icon: 'devicon-docker-plain', color: '#2496ED' },
-                { icon: 'devicon-github-original', color: '#ffffff' },
+                { icon: 'devicon-css3-plain', color: '#1572B6' },
+                { icon: 'devicon-tailwindcss-original', color: '#06B6D4' },
+                { icon: 'devicon-figma-plain', color: '#F24E1E' },
+                { icon: 'devicon-javascript-plain', color: '#D4A700' },
+                { icon: 'devicon-nodejs-plain', color: '#339933' },
+                { icon: 'devicon-csharp-plain', color: '#68217A' },
+                { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
+                { icon: 'devicon-rust-original', color: '#CE422B' },
+                { icon: 'devicon-postgresql-plain', color: '#336791' },
                 { icon: 'devicon-microsoftsqlserver-plain', color: '#CC2927' },
                 { icon: 'devicon-mysql-plain', color: '#4479A1' },
-                { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
-                { icon: 'devicon-javascript-plain', color: '#F7DF1E' },
-                { icon: 'devicon-java-plain', color: '#007396' },
+                { icon: 'devicon-docker-plain', color: '#2496ED' },
                 { icon: 'devicon-python-plain', color: '#3776AB' },
-                { icon: 'devicon-react-original', color: '#61DAFB' },
-                { icon: 'devicon-tailwindcss-original', color: '#06B6D4' }
+                { icon: 'devicon-github-original', color: '#71717A' },
+                { icon: 'devicon-react-original', color: '#0891B2' }
             ];
 
             useEffect(() => {
+                let clearTimer = null;
                 const triggerRain = () => {
-                    const newRain = Array.from({ length: 25 }).map((_, i) => {
+                    const newRain = Array.from({ length: 24 }).map((_, i) => {
                         const tech = techIcons[Math.floor(Math.random() * techIcons.length)];
                         return {
                             id: Date.now() + i,
@@ -311,13 +552,11 @@
                             left: Math.random() * 100,
                             delay: Math.random() * 3,
                             duration: 4 + Math.random() * 5,
-                            size: 24 + Math.random() * 30
+                            size: 24 + Math.random() * 28
                         };
                     });
                     setRainItems(newRain);
-
-                    // Clear items after animation duration
-                    setTimeout(() => setRainItems([]), 8000);
+                    clearTimer = setTimeout(() => setRainItems([]), 8000);
                 };
 
                 const interval = setInterval(triggerRain, 10000);
@@ -326,15 +565,21 @@
                 return () => {
                     clearInterval(interval);
                     clearTimeout(initialTimeout);
+                    if (clearTimer) clearTimeout(clearTimer);
                 };
             }, []);
+
+            const scrollToProfile = () => {
+                const el = document.getElementById('profile');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            };
 
             return (
                 <div className="flex flex-col relative overflow-hidden bg-black">
                     {rainItems.map(item => (
                         <i
                             key={item.id}
-                            className={`tech-rain-icon opacity-40 ${item.icon}`}
+                            className={`tech-rain-icon opacity-35 ${item.icon}`}
                             style={{
                                 left: `${item.left}%`,
                                 animationDelay: `${item.delay}s`,
@@ -346,23 +591,26 @@
                     ))}
                     <Navigation />
                     <main className="relative min-h-screen pt-20 lg:pt-0 w-full flex flex-col lg:flex-row overflow-hidden">
-                        {/* Left Side: White / FE */}
-                        <div className="w-full lg:w-1/2 min-h-[45vh] lg:h-screen bg-white flex items-center justify-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-200 py-12 lg:py-0">
+                        {/* Left Side: White / FE (Color Avatar) */}
+                        <div className="w-full lg:w-1/2 min-h-[45vh] lg:h-screen bg-white flex items-center justify-center lg:justify-start relative overflow-hidden border-b lg:border-b-0 lg:border-r border-zinc-200 py-14 lg:py-0 lg:pl-12 xl:pl-20 lg:pr-[200px] xl:pr-[240px]">
                             <span className="split-text text-zinc-200/60 absolute left-4 bottom-4 lg:left-10 lg:bottom-10 select-none">FE</span>
-                            <div className="z-10 text-center sm:text-left p-6 sm:p-10 lg:p-12 max-w-md lg:ml-auto lg:translate-x-[-15%]">
-                                <span className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-2 block">Client & Interactive</span>
+                            <div className="z-10 text-center sm:text-left px-6 py-4 sm:p-8 lg:p-0 max-w-xs sm:max-w-sm">
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-2 block">Frontend UI/UX</span>
                                 <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black leading-none mb-4">FRONT<br />END</h2>
-                                <p className="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed mb-6">Crafting seamless user experiences and modern interfaces with precision and responsiveness.</p>
-                                <button onClick={() => navigate('/skills')} className="border-b-2 border-black text-black font-extrabold uppercase tracking-widest text-xs sm:text-sm py-1.5 hover:border-primary hover:text-primary transition-all">Explore Skills &rarr;</button>
+                                <p className="text-zinc-600 font-medium text-sm sm:text-base leading-relaxed mb-6">Thiết kế giao diện tối giản, độ tương phản cao, hiện đại và chuẩn responsive.</p>
+                                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-5">
+                                    <button onClick={() => navigate('/skills')} className="border-b-2 border-black text-black font-extrabold uppercase tracking-widest text-xs sm:text-sm py-1.5 hover:border-primary hover:text-primary transition-all">Explore Skills &rarr;</button>
+                                    <button onClick={scrollToProfile} className="text-zinc-500 font-bold uppercase tracking-widest text-xs py-1.5 hover:text-primary transition-all">Hồ sơ &amp; CV &darr;</button>
+                                </div>
                             </div>
                         </div>
 
                         {/* Mobile Circular Avatar */}
                         <div className="lg:hidden relative w-full flex justify-center items-center -my-14 sm:-my-18 z-30 pointer-events-none">
                             <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-black/80 shadow-2xl overflow-hidden p-1 bg-gradient-to-b from-white via-zinc-400 to-black">
-                                <div 
+                                <div
                                     className="w-full h-full rounded-full bg-cover bg-top shadow-inner"
-                                    style={{ 
+                                    style={{
                                         backgroundImage: "url('images/8.png')",
                                         backgroundPosition: "top",
                                         backgroundSize: "cover"
@@ -371,33 +619,162 @@
                             </div>
                         </div>
 
-                        {/* Right Side: Black / BE */}
-                        <div className="w-full lg:w-1/2 min-h-[45vh] lg:h-screen bg-black flex items-center justify-center relative overflow-hidden py-12 lg:py-0">
+                        {/* Right Side: Black / BE (Black & White Avatar) */}
+                        <div className="w-full lg:w-1/2 min-h-[45vh] lg:h-screen bg-black flex items-center justify-center lg:justify-end relative overflow-hidden py-14 lg:py-0 lg:pr-12 xl:pr-20 lg:pl-[200px] xl:pl-[240px]">
                             <span className="split-text text-zinc-900/80 absolute right-4 top-4 lg:right-10 lg:top-10 select-none">BE</span>
-                            <div className="z-10 text-center sm:text-left p-6 sm:p-10 lg:p-12 max-w-md lg:mr-auto lg:translate-x-[20%]">
-                                <span className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-2 block">Server & Architecture</span>
+                            <div className="z-10 text-center sm:text-left px-6 py-4 sm:p-8 lg:p-0 max-w-xs sm:max-w-sm">
+                                <span className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-2 block">Backend Architecture</span>
                                 <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-none mb-4">BACK<br />END</h2>
-                                <p className="text-zinc-400 font-medium text-sm sm:text-base leading-relaxed mb-6">Architecting robust systems, databases, and high-performance server logic.</p>
+                                <p className="text-zinc-400 font-medium text-sm sm:text-base leading-relaxed mb-6">Xây dựng API doanh nghiệp, hệ thống máy chủ vững chắc, tối ưu CSDL và tích hợp AI / LLM.</p>
                                 <button onClick={() => navigate('/projects')} className="border-b-2 border-white text-white font-extrabold uppercase tracking-widest text-xs sm:text-sm py-1.5 hover:border-primary hover:text-primary transition-all">View Projects &rarr;</button>
                             </div>
                         </div>
 
-                        {/* Desktop Split Avatar */}
+                        {/* Desktop Split Avatar: FE (Left) = Color | BE (Right) = Grayscale */}
                         <div className="hidden lg:flex absolute inset-0 justify-center items-end pointer-events-none z-20 overflow-hidden">
-                            <div className="relative w-full max-w-5xl h-full flex items-end justify-center">
-                                <div className="relative w-full h-[86%]">
+                            <div className="relative w-full max-w-4xl h-full flex items-end justify-center">
+                                <div className="relative w-full h-[76%] xl:h-[82%]">
                                     <div
-                                        className="absolute inset-0 bg-center bg-contain bg-no-repeat bg-bottom z-10 mono-half-desktop"
-                                        style={{ backgroundImage: "url('images/8.png')", filter: "grayscale(100%)" }}
+                                        className="absolute inset-0 bg-contain bg-no-repeat z-10 color-half-desktop"
+                                        style={{ backgroundImage: "url('images/8.png')", backgroundPosition: "center bottom" }}
                                     ></div>
                                     <div
-                                        className="absolute inset-0 bg-center bg-contain bg-no-repeat bg-bottom z-10 color-half-desktop"
-                                        style={{ backgroundImage: "url('images/8.png')" }}
+                                        className="absolute inset-0 bg-contain bg-no-repeat z-10 mono-half-desktop"
+                                        style={{ backgroundImage: "url('images/8.png')", backgroundPosition: "center bottom", filter: "grayscale(100%)" }}
                                     ></div>
                                 </div>
                             </div>
                         </div>
                     </main>
+
+                    {/* Profile / CV Overview Section */}
+                    <section id="profile" className="relative z-30 bg-black text-white border-t border-white/15 py-20 lg:py-28 px-6 sm:px-8">
+                        <div className="max-w-7xl mx-auto space-y-20">
+                            {/* Summary + Education */}
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                                <div className="lg:col-span-7 space-y-6">
+                                    <span className="text-xs font-black uppercase tracking-[0.4em] text-primary block">Tóm tắt nghề nghiệp</span>
+                                    <div>
+                                        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter uppercase text-white leading-none">{PROFILE.name}</h2>
+                                        <p className="text-sm sm:text-base font-bold text-primary mt-3 tracking-wide">{PROFILE.role}</p>
+                                    </div>
+                                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-2xl">{PROFILE.summary}</p>
+                                    <div className="flex flex-wrap gap-3 pt-2">
+                                        <span className="inline-flex items-center gap-2 text-xs font-bold bg-zinc-900 border border-white/15 text-zinc-200 px-3.5 py-2 rounded-lg">
+                                            <span className="material-symbols-outlined text-base text-primary">location_on</span>
+                                            {PROFILE.location}
+                                        </span>
+                                        <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-2 text-xs font-bold bg-zinc-900 border border-white/15 text-white hover:border-primary hover:text-primary px-3.5 py-2 rounded-lg transition-colors">
+                                            <span className="material-symbols-outlined text-base text-primary">mail</span>
+                                            {PROFILE.email}
+                                        </a>
+                                        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold bg-zinc-900 border border-white/15 text-white hover:border-primary hover:text-primary px-3.5 py-2 rounded-lg transition-colors">
+                                            <span className="material-symbols-outlined text-base text-primary">terminal</span>
+                                            GitHub
+                                        </a>
+                                        <a href={PROFILE.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-bold bg-zinc-900 border border-white/15 text-white hover:border-primary hover:text-primary px-3.5 py-2 rounded-lg transition-colors">
+                                            <span className="material-symbols-outlined text-base text-primary">public</span>
+                                            Facebook
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="lg:col-span-5 bg-white text-black rounded-2xl p-7 sm:p-8 shadow-2xl border border-zinc-200 card-hover-effect">
+                                    <div className="flex items-center justify-between mb-6 pb-4 border-b border-black/15">
+                                        <span className="text-xs font-black uppercase tracking-[0.35em] text-primary">Học vấn</span>
+                                        <span className="text-xs font-mono font-bold bg-black text-white px-3 py-1 rounded-full">{EDUCATION.period}</span>
+                                    </div>
+                                    <h3 className="text-2xl font-black tracking-tight text-black mb-2">{EDUCATION.school}</h3>
+                                    <p className="text-sm font-bold text-zinc-700 mb-6">Chuyên ngành: {EDUCATION.major}</p>
+                                    <div className="flex items-end justify-between pt-4 border-t border-black/10">
+                                        <div>
+                                            <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-500 block">GPA hiện tại</span>
+                                            <span className="text-3xl font-black text-black">{EDUCATION.gpa}</span>
+                                        </div>
+                                        <span className="material-symbols-outlined text-4xl text-primary">school</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Experience / Award */}
+                            <div className="border-t border-white/10 pt-16">
+                                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                                    <div>
+                                        <span className="text-xs font-black uppercase tracking-[0.4em] text-primary block mb-2">Kinh nghiệm &amp; Giải thưởng</span>
+                                        <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter uppercase text-white">Achievements</h3>
+                                    </div>
+                                    <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">Practical Experience</span>
+                                </div>
+
+                                {EXPERIENCE.map((exp, idx) => (
+                                    <div key={idx} className="bg-zinc-900/70 border border-white/15 rounded-2xl p-6 sm:p-8 card-hover-effect">
+                                        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-4">
+                                            <div>
+                                                <h4 className="text-xl sm:text-2xl font-black text-white leading-snug">{exp.title}</h4>
+                                                <p className="text-xs sm:text-sm font-medium text-zinc-400 mt-1.5">Đơn vị tổ chức: {exp.organizer}</p>
+                                            </div>
+                                            <span className="inline-block self-start text-xs font-mono font-bold bg-primary text-black px-3 py-1 rounded-full shrink-0">{exp.date}</span>
+                                        </div>
+                                        <ul className="space-y-2.5 text-sm text-zinc-300 leading-relaxed mb-6 pl-5 list-disc">
+                                            {exp.highlights.map((item, hIdx) => (
+                                                <li key={hIdx}>{item}</li>
+                                            ))}
+                                        </ul>
+                                        <div className="flex flex-wrap gap-3 pt-4 border-t border-white/10">
+                                            {exp.links.map((lk, lIdx) => (
+                                                <a
+                                                    key={lIdx}
+                                                    href={lk.href}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-lg border border-white/20 text-white hover:border-primary hover:text-primary transition-colors"
+                                                >
+                                                    <span className="material-symbols-outlined text-base text-primary">{lk.icon}</span>
+                                                    {lk.label}
+                                                    <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                                                </a>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Certifications */}
+                            <div className="border-t border-white/10 pt-16">
+                                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                                    <div>
+                                        <span className="text-xs font-black uppercase tracking-[0.4em] text-primary block mb-2">Chứng chỉ &amp; Thành tích</span>
+                                        <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter uppercase text-white">Certifications</h3>
+                                    </div>
+                                    <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">Verified IBM Credentials</span>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    {CERTIFICATIONS.map((cert, idx) => (
+                                        <div key={idx} className="bg-zinc-900/60 border border-white/15 rounded-2xl p-6 flex flex-col justify-between card-hover-effect">
+                                            <div>
+                                                <div className="flex items-center justify-between mb-4">
+                                                    <span className="material-symbols-outlined text-3xl text-primary">{cert.icon}</span>
+                                                    <span className="text-xs font-mono text-zinc-400">{cert.date}</span>
+                                                </div>
+                                                <h4 className="text-base sm:text-lg font-bold text-white leading-snug mb-2">{cert.title}</h4>
+                                                <p className="text-xs font-mono text-zinc-400 mb-6">{cert.issuer}</p>
+                                            </div>
+                                            <a
+                                                href={cert.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white hover:text-primary pt-3 border-t border-white/10 transition-colors"
+                                            >
+                                                <span>Xem chứng chỉ</span>
+                                                <span className="material-symbols-outlined text-sm text-primary">arrow_outward</span>
+                                            </a>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <Footer />
                 </div>
             );
@@ -412,25 +789,20 @@
                             {/* Left Side: Frontend */}
                             <section className="relative w-full lg:w-1/2 bg-white flex flex-col justify-center px-8 sm:px-12 lg:px-20 py-16 lg:py-12 overflow-hidden border-b lg:border-b-0 lg:border-r border-black">
                                 <div className="absolute -left-10 top-1/2 -translate-y-1/2 select-none pointer-events-none hidden lg:block">
-                                    <h1 className="text-[25rem] font-black leading-none text-outline-black opacity-5">FE</h1>
+                                    <h1 className="text-[22rem] font-black leading-none text-outline-black opacity-5">FE</h1>
                                 </div>
                                 <div className="relative z-10 space-y-10">
                                     <div className="space-y-3">
-                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-primary">Frontend Development</span>
+                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-primary">Frontend &amp; UI/UX</span>
                                         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black leading-none">CRAFTING<br />INTERFACES</h2>
                                     </div>
                                     <div className="grid grid-cols-1 gap-6 max-w-md">
-                                        {[
-                                            { icon: 'layers', color: '#00A3FF', title: 'Stitch UI', desc: 'Atomic Design Systems & Libraries' },
-                                            { icon: 'category', color: '#F24E1E', title: 'Figma', desc: 'Prototyping & Visual Design Systems' },
-                                            { icon: 'code_blocks', color: '#E34F26', title: 'HTML5 / CSS3 / JSX', desc: 'Responsive Layouts & Semantics' },
-                                            { icon: 'waves', color: '#06B6D4', title: 'Tailwind CSS', desc: 'Utility-first styling & Prototyping' }
-                                        ].map((skill, idx) => (
+                                        {FRONTEND_SKILLS.map((skill, idx) => (
                                             <div key={idx} className="group border-b border-black/20 pb-4 flex justify-between items-end hover:border-black transition-colors">
                                                 <div className="flex items-start gap-4">
                                                     <span className="material-symbols-outlined text-3xl" style={{ color: skill.color, fontVariationSettings: "'FILL' 1" }}>{skill.icon}</span>
                                                     <div className="space-y-1">
-                                                        <h3 className="text-xl lg:text-2xl font-bold text-black uppercase">{skill.title}</h3>
+                                                        <h3 className="text-lg lg:text-xl font-bold text-black uppercase">{skill.title}</h3>
                                                         <p className="text-xs lg:text-sm text-black/60 font-medium">{skill.desc}</p>
                                                     </div>
                                                 </div>
@@ -444,34 +816,56 @@
                             {/* Right Side: Backend */}
                             <section className="relative w-full lg:w-1/2 bg-black flex flex-col justify-center px-8 sm:px-12 lg:px-20 py-16 lg:py-12 overflow-hidden">
                                 <div className="absolute -right-10 top-1/2 -translate-y-1/2 select-none pointer-events-none hidden lg:block">
-                                    <h1 className="text-[25rem] font-black leading-none text-outline-white opacity-10">BE</h1>
+                                    <h1 className="text-[22rem] font-black leading-none text-outline-white opacity-10">BE</h1>
                                 </div>
                                 <div className="relative z-10 space-y-10">
                                     <div className="space-y-3">
-                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-primary">Backend Architecture</span>
+                                        <span className="text-xs font-black uppercase tracking-[0.5em] text-primary">Backend &amp; Kiến trúc hệ thống</span>
                                         <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-none">BUILDING<br />SYSTEMS</h2>
                                     </div>
-                                    <div className="grid grid-cols-1 gap-6 max-w-md">
-                                        {[
-                                            { icon: 'settings_ethernet', title: '.NET Core', desc: 'Robust Enterprise API Development', num: '01' },
-                                            { icon: 'database', title: 'SQL / MySQL', desc: 'Relational Data Modeling & Optimization', num: '02' },
-                                            { icon: 'package_2', title: 'Docker', desc: 'Containerization & Microservices', num: '03' },
-                                            { icon: 'psychology', title: 'AI Integration', desc: 'LLM Integration & Prompt Engineering', num: '04' }
-                                        ].map((skill, idx) => (
+                                    <div className="grid grid-cols-1 gap-5 max-w-md">
+                                        {BACKEND_SKILLS.map((skill, idx) => (
                                             <div key={idx} className="group border-b border-white/20 pb-4 flex justify-between items-end hover:border-white transition-colors">
                                                 <div className="flex items-start gap-4">
                                                     <span className="material-symbols-outlined text-white text-3xl">{skill.icon}</span>
                                                     <div className="space-y-1">
                                                         <h3 className="text-lg lg:text-xl font-bold text-white uppercase">{skill.title}</h3>
-                                                        <p className="text-xs lg:text-sm text-white/50 font-medium">{skill.desc}</p>
+                                                        <p className="text-xs lg:text-sm text-white/60 font-medium">{skill.desc}</p>
                                                     </div>
                                                 </div>
-                                                <span className="text-white text-xs font-mono">{skill.num}</span>
+                                                <span className="text-primary text-xs font-mono font-bold">{skill.num}</span>
                                             </div>
                                         ))}
                                     </div>
                                 </div>
                             </section>
+                        </section>
+
+                        {/* Databases & Infrastructure Strip */}
+                        <section className="bg-zinc-950 border-t border-white/15 py-16 lg:py-20 px-6 sm:px-8">
+                            <div className="max-w-7xl mx-auto">
+                                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                                    <div>
+                                        <span className="text-xs font-black uppercase tracking-[0.4em] text-primary block mb-2">Cơ sở dữ liệu &amp; Hạ tầng</span>
+                                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tighter uppercase">Databases &amp; Infra</h2>
+                                    </div>
+                                    <p className="text-xs font-mono uppercase tracking-widest text-zinc-400">Data Modeling &amp; Containerization</p>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    {INFRA_SKILLS.map((item, idx) => (
+                                        <div key={idx} className="bg-black border border-white/15 rounded-2xl p-6 card-hover-effect flex flex-col justify-between">
+                                            <div>
+                                                <div className="flex items-center justify-between mb-5">
+                                                    <i className={`${item.icon} text-4xl`} style={{ color: item.color }}></i>
+                                                    <span className="text-xs font-mono text-primary font-bold">{item.num}</span>
+                                                </div>
+                                                <h3 className="text-xl font-bold uppercase text-white mb-2">{item.title}</h3>
+                                                <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </section>
                     </main>
                     <Footer />
@@ -480,30 +874,6 @@
         };
 
         const ProjectsScreen = () => {
-            const projects = [
-                {
-                    href: "https://github.com/boomhuyxt/App_QL_kho.git",
-                    title: "Warehouse Management System",
-                    tags: "WinForms / C# / SQL Server",
-                    desc: "Automated warehouse inventory management system with QR Code scanning and detailed stock reports.",
-                    image: "images/Quan-ly-kho-bang-QR-Code.jpg"
-                },
-                {
-                    href: "https://github.com/boomhuyxt/ql_nhanSW.git", 
-                    title: "Kernel Core V2",
-                    tags: "Rust / Docker / Kubernetes",
-                    desc: "High-performance microservices backend architecture with containerized deployment.",
-                    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1000&auto=format&fit=crop"
-                },
-                {
-                    href: "https://github.com/boomhuyxt",
-                    title: "Stream Engine",
-                    tags: "Go / Redis / WebSockets",
-                    desc: "Ultra-low-latency real-time stream processing engine with Redis Pub/Sub integration.",
-                    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop"
-                }
-            ];
-
             return (
                 <div className="flex flex-col min-h-screen bg-black text-white">
                     <Navigation />
@@ -511,36 +881,60 @@
                         <div className="max-w-7xl mx-auto px-6 sm:px-8">
                             <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-16 gap-6 border-b border-white/10 pb-8">
                                 <div>
-                                    <span className="text-xs font-bold uppercase tracking-[0.4em] text-primary block mb-2">Selected Works 2025</span>
+                                    <span className="text-xs font-bold uppercase tracking-[0.4em] text-primary block mb-2">Selected Works 2025 – 2026</span>
                                     <h3 className="text-5xl sm:text-6xl lg:text-8xl font-black tracking-tighter">PROJECTS</h3>
                                 </div>
-                                <p className="text-white/60 font-mono text-sm uppercase tracking-widest">High Impact Software & Architecture</p>
+                                <p className="text-white/60 font-mono text-sm uppercase tracking-widest">Fullstack, AI / LLM &amp; Enterprise Systems</p>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-                                {projects.map((project, idx) => (
-                                    <a 
-                                        key={idx} 
-                                        href={project.href} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer" 
-                                        className="project-card group cursor-pointer block no-underline text-inherit bg-zinc-900/60 border border-white/10 rounded-2xl p-4 card-hover-effect"
+                                {PROJECTS.map((project) => (
+                                    <div
+                                        key={project.id}
+                                        className="project-card flex flex-col bg-zinc-900/60 border border-white/10 rounded-2xl p-4 card-hover-effect"
                                     >
-                                        <div className="overflow-hidden aspect-[16/10] bg-zinc-800 mb-6 rounded-xl relative">
-                                            <div
-                                                className="w-full h-full bg-cover bg-center project-image"
-                                                style={{ backgroundImage: `url('${project.image}')` }}
-                                            ></div>
+                                        <div className="overflow-hidden aspect-[16/10] bg-zinc-800 mb-5 rounded-xl relative">
+                                            <ProjectCover project={project} />
                                         </div>
-                                        <div className="px-2 pb-2">
-                                            <span className="text-xs font-mono text-primary font-bold block mb-2 uppercase">{project.tags}</span>
-                                            <h3 className="text-xl font-bold uppercase text-white group-hover:text-primary transition-colors mb-2">{project.title}</h3>
-                                            <p className="text-xs text-zinc-400 font-normal leading-relaxed mb-4">{project.desc}</p>
-                                            <div className="flex justify-between items-center text-xs font-bold text-white/80 pt-3 border-t border-white/10">
-                                                <span>View Repository</span>
-                                                <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform group-hover:text-primary">arrow_forward</span>
+                                        <div className="px-2 pb-2 flex flex-col flex-grow">
+                                            <div className="flex items-center justify-between gap-2 mb-2">
+                                                <span className="text-[11px] font-mono text-primary font-bold uppercase">{project.period}</span>
+                                            </div>
+                                            <h3 className="text-xl font-bold uppercase text-white mb-3">{project.title}</h3>
+                                            <div className="flex flex-wrap gap-1.5 mb-4">
+                                                {project.tags.map((tag, tIdx) => (
+                                                    <span key={tIdx} className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black border border-white/15 text-zinc-300">{tag}</span>
+                                                ))}
+                                            </div>
+                                            <ul className="space-y-2 text-xs text-zinc-300 font-normal leading-relaxed mb-5 pl-4 list-disc flex-grow">
+                                                {project.highlights.map((h, hIdx) => (
+                                                    <li key={hIdx}>{h}</li>
+                                                ))}
+                                            </ul>
+                                            <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold pt-3 border-t border-white/10">
+                                                <a
+                                                    href={project.repo}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex items-center gap-1.5 text-white hover:text-primary transition-colors"
+                                                >
+                                                    <i className="devicon-github-original text-sm"></i>
+                                                    <span>Mã nguồn</span>
+                                                    <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                                                </a>
+                                                {project.demo && (
+                                                    <a
+                                                        href={project.demo}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-black hover:bg-white transition-colors"
+                                                    >
+                                                        <span>Demo: {project.demoLabel}</span>
+                                                        <span className="material-symbols-outlined text-sm">open_in_new</span>
+                                                    </a>
+                                                )}
                                             </div>
                                         </div>
-                                    </a>
+                                    </div>
                                 ))}
                             </div>
                         </div>
@@ -558,31 +952,31 @@
                         <section className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col justify-center p-8 md:p-16 lg:p-24 border-b md:border-b-0 md:border-r border-white/10 bg-black text-white">
                             <div className="max-w-md mx-auto md:mx-0">
                                 <span className="text-xs font-bold uppercase tracking-[0.4em] mb-4 block text-primary">Connections</span>
-                                <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-none italic text-white">LET'S<br />TALK.</h2>
-                                <p className="text-base sm:text-lg font-light leading-relaxed mb-10 text-white/80">
-                                    Exploring the boundaries of minimalism and high-contrast digital experiences. Reach out for collaborations or just to say hello.
+                                <h2 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-none italic text-white">LET'S<br />TALK.</h2>
+                                <p className="text-base font-light leading-relaxed mb-10 text-white/80">
+                                    {PROFILE.name} — {PROFILE.role}. Sẵn sàng hợp tác, phát triển sản phẩm thực tế và trao đổi về công nghệ.
                                 </p>
-                                <div className="grid grid-cols-1 gap-6">
-                                    <a 
-                                        href="mailto:boomhuyxt@gmail.com"
-                                        className="group flex items-center gap-6 p-4 border border-white/20 rounded-xl transition-all cursor-pointer bg-zinc-950 hover:bg-zinc-900 hover:border-primary no-underline text-white shadow-lg"
+                                <div className="grid grid-cols-1 gap-5">
+                                    <a
+                                        href={`mailto:${PROFILE.email}`}
+                                        className="group flex items-center gap-5 p-4 border border-white/20 rounded-xl transition-all cursor-pointer bg-zinc-950 hover:bg-zinc-900 hover:border-primary no-underline text-white shadow-lg"
                                     >
                                         <span className="material-symbols-outlined text-4xl text-primary">alternate_email</span>
                                         <div>
                                             <p className="text-xs font-bold uppercase tracking-widest text-white/60">Email</p>
-                                            <p className="text-lg font-bold tracking-tight text-white group-hover:text-primary transition-colors">boomhuyxt@gmail.com</p>
+                                            <p className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-primary transition-colors">{PROFILE.email}</p>
                                         </div>
                                     </a>
-                                    <a 
-                                        href="https://github.com/boomhuyxt" 
-                                        target="_blank" 
-                                        rel="noopener noreferrer" 
-                                        className="group flex items-center gap-6 p-4 border border-white/20 rounded-xl transition-all cursor-pointer bg-zinc-950 hover:bg-zinc-900 hover:border-primary no-underline text-white shadow-lg"
+                                    <a
+                                        href={PROFILE.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group flex items-center gap-5 p-4 border border-white/20 rounded-xl transition-all cursor-pointer bg-zinc-950 hover:bg-zinc-900 hover:border-primary no-underline text-white shadow-lg"
                                     >
                                         <span className="material-symbols-outlined text-4xl text-primary">terminal</span>
                                         <div>
                                             <p className="text-xs font-bold uppercase tracking-widest text-white/60">GitHub</p>
-                                            <p className="text-lg font-bold tracking-tight text-white group-hover:text-primary transition-colors">@boomhuyxt</p>
+                                            <p className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-primary transition-colors">{PROFILE.githubLabel}</p>
                                         </div>
                                     </a>
                                 </div>
@@ -591,30 +985,46 @@
                         <section className="w-full md:w-1/2 min-h-[50vh] md:min-h-screen flex flex-col justify-center p-8 md:p-16 lg:p-24 bg-white text-black">
                             <div className="max-w-md mx-auto md:mx-0">
                                 <div className="space-y-10">
-                                    <a 
-                                        href="https://www.facebook.com/huy.hu.506867" 
-                                        target="_blank" 
-                                        rel="noopener noreferrer" 
+                                    <a
+                                        href={PROFILE.facebook}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="group block no-underline text-inherit"
                                     >
                                         <div className="flex items-center justify-between border-b border-black/20 pb-4 group-hover:border-primary group-hover:pl-2 transition-all">
                                             <div className="flex items-center gap-4">
                                                 <span className="material-symbols-outlined text-3xl text-primary">public</span>
-                                                <span className="text-2xl font-bold tracking-tighter uppercase text-black group-hover:text-primary transition-colors">FaceBook</span>
+                                                <span className="text-2xl font-bold tracking-tighter uppercase text-black group-hover:text-primary transition-colors">Facebook</span>
                                             </div>
                                             <span className="material-symbols-outlined transform group-hover:rotate-45 group-hover:text-primary transition-transform text-black">arrow_outward</span>
                                         </div>
-                                        <p className="text-sm font-medium mt-2 opacity-60 text-zinc-700">@Huy hu</p>
+                                        <p className="text-sm font-medium mt-2 opacity-60 text-zinc-700">{PROFILE.facebookLabel}</p>
                                     </a>
 
-                                    <div className="pt-8 grid grid-cols-2 gap-8 border-t border-black/10">
+                                    <a
+                                        href={PROFILE.portfolio}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group block no-underline text-inherit"
+                                    >
+                                        <div className="flex items-center justify-between border-b border-black/20 pb-4 group-hover:border-primary group-hover:pl-2 transition-all">
+                                            <div className="flex items-center gap-4">
+                                                <span className="material-symbols-outlined text-3xl text-primary">language</span>
+                                                <span className="text-2xl font-bold tracking-tighter uppercase text-black group-hover:text-primary transition-colors">Portfolio</span>
+                                            </div>
+                                            <span className="material-symbols-outlined transform group-hover:rotate-45 group-hover:text-primary transition-transform text-black">arrow_outward</span>
+                                        </div>
+                                        <p className="text-sm font-medium mt-2 opacity-60 text-zinc-700">{PROFILE.portfolioLabel}</p>
+                                    </a>
+
+                                    <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-black/10">
                                         <div>
-                                            <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-primary">Office</h4>
-                                            <p className="text-sm leading-relaxed text-zinc-800 font-medium">101 Void Street,<br />Thu Duc, HCM City</p>
+                                            <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-primary">Địa chỉ</h4>
+                                            <p className="text-sm leading-relaxed text-zinc-800 font-medium">{PROFILE.location}</p>
                                         </div>
                                         <div>
-                                            <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-primary">Hours</h4>
-                                            <p className="text-sm leading-relaxed text-zinc-800 font-medium">00:00 — 24:00<br />Always Open</p>
+                                            <h4 className="text-xs font-black uppercase tracking-[0.2em] mb-2 text-primary">Học vấn</h4>
+                                            <p className="text-sm leading-relaxed text-zinc-800 font-medium">HUTECH ({EDUCATION.period})<br />{EDUCATION.major} &bull; GPA {EDUCATION.gpa}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -629,10 +1039,17 @@
         // --- App Shell & Routing ---
 
         const App = () => {
-            const { pathname } = useLocation();
-            useEffect(() => { 
-                window.scrollTo({ top: 0, behavior: 'smooth' }); 
-            }, [pathname]);
+            const location = useLocation();
+            useEffect(() => {
+                if (location.state && location.state.scrollTo) {
+                    const el = document.getElementById(location.state.scrollTo);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    }
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, [location.pathname, location.key]);
 
             return (
                 <div className="min-h-screen">
